@@ -14,7 +14,7 @@ a fictional barbershop in Brooklyn, New York:
 The look: a condensed Archivo headline and price list on porcelain white and ink, one deep-blue action colour, photographs of the shop at work. See `DESIGN.md`.
 
 Booking runs on [`@profitstudio/booking-engine`](https://www.npmjs.com/package/@profitstudio/booking-engine)
-**2.0.0-beta.3** (pinned) with your own Supabase project and Resend for email.
+**2.0.0-beta.4** (pinned) with your own Supabase project and Resend for email.
 
 ## 1. Try it (no accounts needed)
 

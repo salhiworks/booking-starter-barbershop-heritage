@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent } from 'react';
+import { useEffect, useRef, type FocusEvent, type MouseEvent } from 'react';
 import { useContent } from '../../lib/content';
 import { useModalDialog } from '../../lib/dialog';
 import { useSiteData } from '../../lib/site-data';
@@ -34,6 +34,24 @@ export function BookingSheet({ open, onClose }: { open: boolean; onClose: () => 
     if (event.target === event.currentTarget) onClose();
   };
 
+  // A focused field is never left under the pinned summary bar (browsers only
+  // partly honour scroll-padding when they scroll a focused field into view, and
+  // a short phone with its keyboard open leaves little room). Same rule as the
+  // later starters (Quiet Nordic, 42a0f93).
+  const keepFieldClear = (event: FocusEvent<HTMLDivElement>) => {
+    const field = event.target;
+    if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement)) return;
+    const body = event.currentTarget;
+    requestAnimationFrame(() => {
+      const bar = body.querySelector<HTMLElement>('.bar');
+      if (!bar || bar.contains(field)) return;
+      const f = field.getBoundingClientRect();
+      const b = bar.getBoundingClientRect();
+      const room = 12;
+      if (f.bottom > b.top - room && f.top < b.bottom) body.scrollBy({ top: f.bottom - b.top + room });
+    });
+  };
+
   return (
     <dialog ref={ref} className="sheet" aria-labelledby="sheet-title" onClick={onDialogClick}>
       <div className="sheet__panel">
@@ -48,7 +66,7 @@ export function BookingSheet({ open, onClose }: { open: boolean; onClose: () => 
             <span className="visually-hidden">Close the booking</span>
           </button>
         </header>
-        <div className="sheet__body">
+        <div className="sheet__body" onFocus={keepFieldClear}>
           <SheetSurface />
         </div>
       </div>
