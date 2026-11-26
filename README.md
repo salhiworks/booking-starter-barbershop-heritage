@@ -14,7 +14,7 @@ a fictional barbershop in Brooklyn, New York:
 The look: a condensed Archivo headline and price list on porcelain white and ink, one deep-blue action colour, photographs of the shop at work. See `DESIGN.md`.
 
 Booking runs on [`@profitstudio/booking-engine`](https://www.npmjs.com/package/@profitstudio/booking-engine)
-**2.0.0-beta.4** (pinned) with your own Supabase project and Resend for email.
+**2.0.0** (pinned) with your own Supabase project and Resend for email.
 
 ## 1. Try it (no accounts needed)
 
@@ -41,7 +41,7 @@ them in the dashboard once the booking backend is connected.
 You need a free Supabase project and a Resend account for booking emails.
 
 ```bash
-cp .env.example .env.local    # your Supabase Project URL + Publishable key
+cp .env.example .env.local    # your Supabase Project URL + Publishable key (Windows Command Prompt: copy .env.example .env.local)
 npx supabase@2 login          # once, in your own terminal
 npx booking-engine connect --admin you@example.com
 ```
