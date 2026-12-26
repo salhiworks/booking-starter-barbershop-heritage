@@ -104,6 +104,7 @@ business: never offer per-barber booking or show staff availability.
 
 ## Honesty rules for content
 
+- **The business name goes in whole.** Never shorten it, cut it with an ellipsis or make it tiny to fit: up to 40 characters have their own setting. `src/lib/nameFit.ts` marks a longer name on `<html data-name="medium|long">`, and the end of `src/styles/site.css` sets it, header and footer. If you change the header, look at it with a long name at 320, 390, 768 and 1280 px.
 - Barber profiles are labelled samples until the owner saves their own
   (`ownerFields`), and show no photo until the owner adds a portrait. "Kind
   words" is not shown at all until the owner saves real quotes. Never present a photographed
